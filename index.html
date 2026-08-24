@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mon application</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js">
+    </script>
+
+</head>
+
+
+<body>
+
+<div id="app">
+
+
+    <!-- =====================================================
+         ☰ BARRE DU HAUT
+    ====================================================== -->
+
+    <header id="navbar">
+
+        <button
+            type="button"
+            id="bouton-menu"
+            class="bouton-menu"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+
+        <div class="logo">
+            Mon application
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         ☰ MENU LATÉRAL
+    ====================================================== -->
+
+    <aside
+        id="menu-lateral"
+        class="menu-lateral"
+        aria-hidden="true"
+    >
+
+        <div class="menu-header">
+
+            <div class="menu-logo">
+
+                💜
+
+                <span>
+                    Mon application
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="bouton-fermer-menu"
+                class="bouton-fermer-menu"
+                aria-label="Fermer le menu"
+            >
+                ✕
+            </button>
+
+        </div>
+
+
+        <nav class="menu-navigation">
+
+            <button
+                type="button"
+                onclick="navigationMenu('accueil')"
+            >
+                <span>🏠</span>
+                <strong>Accueil</strong>
+            </button>
+
+
+            <button
+                type="button"
+                onclick="navigationMenu('creer')"
+            >
+                <span>✏️</span>
+                <strong>Créer un questionnaire</strong>
+            </button>
+
+
+            <button
+                type="button"
+                onclick="navigationMenu('rejoindre')"
+            >
+                <span>🔗</span>
+                <strong>Rejoindre</strong>
+            </button>
+
+
+            <button
+                type="button"
+                onclick="navigationMenu('questionnaires')"
+            >
+                <span>📝</span>
+                <strong>Mes questionnaires</strong>
+            </button>
+
+
+            <button
+                type="button"
+                onclick="navigationMenu('statistiques')"
+            >
+                <span>📊</span>
+                <strong>Statistiques</strong>
+            </button>
+
+
+            <button
+                type="button"
+                onclick="navigationMenu('profil')"
+            >
+                <span>👤</span>
+                <strong>Mon profil</strong>
+            </button>
+
+
+            <button
+                type="button"
+                onclick="navigationMenu('parametres')"
+            >
+                <span>⚙️</span>
+                <strong>Paramètres</strong>
+            </button>
+
+        </nav>
+
+
+        <div class="menu-bas">
+
+            <p>
+                Crée • Partage • Découvre 💜
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <div
+        id="overlay-menu"
+        class="overlay-menu"
+    ></div>
+
+
+
+    <!-- =====================================================
+         CONTENU PRINCIPAL
+    ====================================================== -->
+
+    <main id="contenu">
+
+
+        <!-- =================================================
+             🏠 ACCUEIL
+        ================================================== -->
+
+        <section
+            id="page-accueil"
+            class="page"
+        >
+
+            <div class="accueil">
+
+                <h1>
+                    Découvre qui te connaît vraiment 💜
+                </h1>
+
+
+                <p>
+                    Crée des questions sur toi,
+                    partage-les avec tes proches
+                    et découvre qui te connaît le mieux.
+                </p>
+
+
+                <div class="accueil-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        onclick="afficherPage('creer')"
+                    >
+                        ✏️ Créer mon questionnaire
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        onclick="afficherPage('rejoindre')"
+                    >
+                        🔗 Répondre à un questionnaire
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="fonctionnement">
+
+                <h2>
+                    Comment ça marche ?
+                </h2>
+
+
+                <div class="etapes">
+
+                    <article class="etape">
+
+                        <span class="etape-icon">
+                            ✏️
+                        </span>
+
+                        <h3>
+                            1. Crée
+                        </h3>
+
+                        <p>
+                            Choisis des questions sur toi
+                            et indique tes réponses.
+                        </p>
+
+                    </article>
+
+
+                    <article class="etape">
+
+                        <span class="etape-icon">
+                            🔗
+                        </span>
+
+                        <h3>
+                            2. Partage
+                        </h3>
+
+                        <p>
+                            Envoie ton questionnaire
+                            à tes proches.
+                        </p>
+
+                    </article>
+
+
+                    <article class="etape">
+
+                        <span class="etape-icon">
+                            📝
+                        </span>
+
+                        <h3>
+                            3. Ils répondent
+                        </h3>
+
+                        <p>
+                            Tes proches écrivent leurs propres
+                            réponses aux questions.
+                        </p>
+
+                    </article>
+
+
+                    <article class="etape">
+
+                        <span class="etape-icon">
+                            🏆
+                        </span>
+
+                        <h3>
+                            4. Découvre le score
+                        </h3>
+
+                        <p>
+                            Découvre qui te connaît
+                            vraiment.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ✏️ CRÉATION DU QUESTIONNAIRE
+        ================================================== -->
+
+        <section
+            id="page-creer"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="creation-container">
+
+
+                <!-- EN-TÊTE -->
+
+                <div class="page-header">
+
+                    <h1>
+                        ✏️ Créer mon questionnaire
+                    </h1>
+
+                    <p>
+                        Choisis les questions qui correspondent
+                        le mieux à ta personnalité.
+                    </p>
+
+                </div>
+
+
+
+                <!-- INFORMATIONS -->
+
+                <div class="creation-informations">
+
+                    <h2>
+                        📋 Ton questionnaire
+                    </h2>
+
+
+                    <label for="titre-questionnaire">
+                        Nom du questionnaire
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="titre-questionnaire"
+                        placeholder="Ex : À quel point me connais-tu ?"
+                        maxlength="100"
+                    >
+
+
+                    <label for="description-questionnaire">
+                        Description
+                    </label>
+
+
+                    <textarea
+                        id="description-questionnaire"
+                        placeholder="Écris une petite description..."
+                        maxlength="500"
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ÉTAPE 1 : CATÉGORIES
+                ================================================== -->
+
+                <div
+                    id="etape-categories"
+                    class="creation-etape"
+                >
+
+                    <div class="creation-etape-header">
+
+                        <span class="etape-numero">
+                            1
+                        </span>
+
+
+                        <div>
+
+                            <h2>
+                                Choisis une catégorie
+                            </h2>
+
+                            <p>
+                                Sélectionne une catégorie
+                                pour découvrir ses questions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div
+                        id="categories-container"
+                        class="categories-grid"
+                    >
+
+                        <button
+                            type="button"
+                            class="categorie-card"
+                            data-categorie="gouts"
+                            onclick="ouvrirCategorie('gouts')"
+                        >
+
+                            <span class="categorie-icon">
+                                ❤️
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Goûts & préférences
+                                </h3>
+
+                                <p>
+                                    20 questions
+                                </p>
+
+                            </div>
+
+                            <span class="categorie-fleche">
+                                →
+                            </span>
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="categorie-card"
+                            data-categorie="films"
+                            onclick="ouvrirCategorie('films')"
+                        >
+
+                            <span class="categorie-icon">
+                                🎬
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Films, séries & musique
+                                </h3>
+
+                                <p>
+                                    20 questions
+                                </p>
+
+                            </div>
+
+                            <span class="categorie-fleche">
+                                →
+                            </span>
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="categorie-card"
+                            data-categorie="sports"
+                            onclick="ouvrirCategorie('sports')"
+                        >
+
+                            <span class="categorie-icon">
+                                🏀
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Sports & loisirs
+                                </h3>
+
+                                <p>
+                                    15 questions
+                                </p>
+
+                            </div>
+
+                            <span class="categorie-fleche">
+                                →
+                            </span>
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="categorie-card"
+                            data-categorie="voyages"
+                            onclick="ouvrirCategorie('voyages')"
+                        >
+
+                            <span class="categorie-icon">
+                                🌍
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Voyages & rêves
+                                </h3>
+
+                                <p>
+                                    15 questions
+                                </p>
+
+                            </div>
+
+                            <span class="categorie-fleche">
+                                →
+                            </span>
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="categorie-card"
+                            data-categorie="personnalite"
+                            onclick="ouvrirCategorie('personnalite')"
+                        >
+
+                            <span class="categorie-icon">
+                                🧸
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Personnalité & habitudes
+                                </h3>
+
+                                <p>
+                                    20 questions
+                                </p>
+
+                            </div>
+
+                            <span class="categorie-fleche">
+                                →
+                            </span>
+
+                        </button>
+
+
+
+                        <button
+                            type="button"
+                            class="categorie-card"
+                            data-categorie="souvenirs"
+                            onclick="ouvrirCategorie('souvenirs')"
+                        >
+
+                            <span class="categorie-icon">
+                                💭
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Souvenirs, rêves
+                                    & questions amusantes
+                                </h3>
+
+                                <p>
+                                    10 questions
+                                </p>
+
+                            </div>
+
+                            <span class="categorie-fleche">
+                                →
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ÉTAPE 2 : QUESTIONS
+                ================================================== -->
+
+                <div
+                    id="etape-questions"
+                    class="creation-etape"
+                    style="display:none;"
+                >
+
+                    <div class="questions-topbar">
+
+                        <button
+                            type="button"
+                            class="btn-retour-categorie"
+                            onclick="retourCategories()"
+                        >
+                            ← Catégories
+                        </button>
+
+
+                        <div class="categorie-actuelle">
+
+                            <span id="categorie-actuelle-icon">
+                                ❤️
+                            </span>
+
+
+                            <div>
+
+                                <h2 id="categorie-actuelle-titre">
+                                    Goûts & préférences
+                                </h2>
+
+
+                                <p id="categorie-actuelle-compteur">
+                                    0 question sélectionnée
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- BARRE DE SÉLECTION -->
+
+                    <div class="selection-bar">
+
+                        <div>
+
+                            <strong>
+                                Questions sélectionnées
+                            </strong>
+
+
+                            <span id="compteur-selection">
+                                0
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            type="button"
+                            id="bouton-tout-selectionner"
+                            onclick="selectionnerToutesQuestions()"
+                        >
+                            ☑️ Tout sélectionner
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- LISTE QUESTIONS -->
+
+                    <div
+                        id="liste-questions-categorie"
+                        class="questions-categorie"
+                    >
+                    </div>
+
+
+
+                    <!-- FOOTER -->
+
+                    <div class="questions-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            id="bouton-continuer-reponses"
+                            onclick="passerAuxReponses()"
+                        >
+                            Continuer →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ÉTAPE 3 : RÉPONSES DU CRÉATEUR
+                ================================================== -->
+
+                <div
+                    id="etape-reponses"
+                    class="creation-etape"
+                    style="display:none;"
+                >
+
+                    <div class="creation-etape-header">
+
+                        <button
+                            type="button"
+                            class="btn-retour-categorie"
+                            onclick="retourQuestions()"
+                        >
+                            ← Modifier mes questions
+                        </button>
+
+
+                        <div>
+
+                            <span class="etape-numero">
+                                3
+                            </span>
+
+
+                            <h2>
+                                Donne tes vraies réponses
+                            </h2>
+
+
+                            <p>
+                                Écris ta réponse personnelle pour
+                                chaque question sélectionnée.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUESTIONS + RÉPONSES DU CRÉATEUR -->
+
+                    <div
+                        id="questions-reponses"
+                        class="questions-reponses"
+                    >
+                    </div>
+
+
+
+                    <div class="questions-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            onclick="passerAPreview()"
+                        >
+                            👀 Prévisualiser
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ACTIONS FINALES
+                ================================================== -->
+
+                <div
+                    id="actions-creation"
+                    class="creation-actions"
+                    style="display:none;"
+                >
+
+                    <button
+                        type="button"
+                        class="action-card action-preview"
+                        id="bouton-apercu"
+                    >
+
+                        <span class="action-icon">
+                            👀
+                        </span>
+
+
+                        <span class="action-content">
+
+                            <strong>
+                                Prévisualiser
+                            </strong>
+
+                            <small>
+                                Voir le questionnaire
+                                comme tes proches
+                            </small>
+
+                        </span>
+
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+
+
+                    <button
+                        type="button"
+                        class="action-card action-publish"
+                        id="bouton-publier"
+                    >
+
+                        <span class="action-icon">
+                            🚀
+                        </span>
+
+
+                        <span class="action-content">
+
+                            <strong>
+                                Publier & partager
+                            </strong>
+
+                            <small>
+                                Créer le lien
+                                de mon questionnaire
+                            </small>
+
+                        </span>
+
+
+                        <span class="action-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             👀 PRÉVISUALISATION
+        ================================================== -->
+
+        <section
+            id="page-apercu"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="apercu-questionnaire">
+
+                <button
+                    type="button"
+                    onclick="retourCreation()"
+                >
+                    ← Modifier
+                </button>
+
+
+                <div class="apercu-header">
+
+                    <span>
+                        👀
+                    </span>
+
+
+                    <h1>
+                        Prévisualisation
+                    </h1>
+
+
+                    <p>
+                        Voici ce que tes proches verront.
+                    </p>
+
+                </div>
+
+
+
+                <div class="apercu-carte">
+
+                    <h2 id="apercu-titre">
+                        Mon questionnaire
+                    </h2>
+
+
+                    <p id="apercu-description">
+                        Découvre qui me connaît vraiment !
+                    </p>
+
+
+                    <div
+                        id="apercu-questions"
+                        class="apercu-questions"
+                    >
+                    </div>
+
+                </div>
+
+
+
+                <div class="apercu-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        onclick="retourCreation()"
+                    >
+                        ← Modifier
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="bouton-publier-apercu"
+                    >
+                        🚀 Publier mon questionnaire
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             🎉 QUESTIONNAIRE PUBLIÉ
+        ================================================== -->
+
+        <section
+            id="page-publie"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="publication">
+
+                <div class="publication-confetti">
+                    🎉
+                </div>
+
+
+                <h1>
+                    Ton questionnaire est prêt !
+                </h1>
+
+
+                <p class="publication-sous-titre">
+                    Tu peux maintenant l'envoyer
+                    à tes amis ou à ta famille.
+                </p>
+
+
+
+                <div class="publication-apercu">
+
+                    <span class="publication-icone">
+                        🧠
+                    </span>
+
+
+                    <div>
+
+                        <h2 id="publication-titre">
+                            Mon questionnaire
+                        </h2>
+
+
+                        <p id="publication-description">
+                            Découvre qui me connaît vraiment !
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- LIEN -->
+
+                <div class="bloc-lien">
+
+                    <label for="lien-questionnaire">
+                        🔗 Lien du questionnaire
+                    </label>
+
+
+                    <div class="lien-container">
+
+                        <input
+                            type="text"
+                            id="lien-questionnaire"
+                            readonly
+                        >
+
+
+                        <button
+                            type="button"
+                            id="bouton-copier-lien"
+                            title="Copier le lien"
+                        >
+                            📋
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="message-copie"
+                        class="message-copie"
+                    ></p>
+
+                </div>
+
+
+
+                <!-- QR CODE -->
+
+                <div class="bloc-qr">
+
+                    <h2>
+                        📱 Scanner pour répondre
+                    </h2>
+
+
+                    <p>
+                        Tes proches peuvent scanner
+                        ce QR code avec leur téléphone.
+                    </p>
+
+
+                    <div
+                        id="qr-code"
+                        class="qr-code"
+                    ></div>
+
+                </div>
+
+
+
+                <!-- CODE -->
+
+                <div class="code-questionnaire">
+
+                    <span>
+                        Code du questionnaire
+                    </span>
+
+
+                    <strong id="publication-code">
+                        ABC123
+                    </strong>
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="publication-actions">
+
+                    <button
+                        type="button"
+                        class="publication-action partager"
+                        id="bouton-partager"
+                    >
+
+                        <span>
+                            📤
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Partager
+                            </strong>
+
+
+                            <small>
+                                Envoyer à mes proches
+                            </small>
+
+                        </div>
+
+                    </button>
+
+
+
+                    <button
+                        type="button"
+                        class="publication-action telecharger"
+                        id="bouton-telecharger"
+                    >
+
+                        <span>
+                            ⬇️
+                        </span>
+
+
+                        <div>
+
+                            <strong>
+                                Télécharger
+                            </strong>
+
+
+                            <small>
+                                Télécharger l'invitation
+                            </small>
+
+                        </div>
+
+                    </button>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn btn-secondary publication-retour"
+                    onclick="afficherPage('questionnaires')"
+                >
+                    📝 Voir mes questionnaires
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             🔗 REJOINDRE
+        ================================================== -->
+
+        <section
+            id="page-rejoindre"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="rejoindre">
+
+                <h1>
+                    🔗 Rejoindre un questionnaire
+                </h1>
+
+
+                <p>
+                    Entre le code reçu de ton ami.
+                </p>
+
+
+                <label for="code-questionnaire">
+                    Code du questionnaire
+                </label>
+
+
+                <input
+                    type="text"
+                    id="code-questionnaire"
+                    placeholder="Ex : AB72KX"
+                    maxlength="10"
+                    autocomplete="off"
+                >
+
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="bouton-rejoindre"
+                >
+                    ➡️ Rejoindre
+                </button>
+
+
+                <p
+                    id="erreur-code"
+                    class="message-erreur"
+                    role="alert"
+                ></p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             🧠 RÉPONDRE AU QUESTIONNAIRE
+        ================================================== -->
+
+        <section
+            id="page-repondre"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="questionnaire">
+
+
+                <!-- EN-TÊTE DU QUIZ -->
+
+                <div class="questionnaire-header">
+
+                    <span id="progression-question">
+                        Question 1 / 10
+                    </span>
+
+
+                    <span id="nom-questionnaire">
+                        Questionnaire
+                    </span>
+
+                </div>
+
+
+
+                <!-- QUESTION -->
+
+                <div class="question-container">
+
+
+                    <div
+                        id="quiz-categorie"
+                        class="quiz-categorie"
+                    >
+                        ❤️
+                    </div>
+
+
+                    <h1 id="question-texte">
+                        Question...
+                    </h1>
+
+
+
+                    <!-- =================================================
+                         RÉPONSE LIBRE
+                    ================================================== -->
+
+                    <div
+                        id="reponses"
+                        class="reponse-libre-container"
+                    >
+
+                        <label
+                            for="reponse-utilisateur"
+                            class="reponse-label"
+                        >
+                            ✍️ Ta réponse
+                        </label>
+
+
+                        <textarea
+                            id="reponse-utilisateur"
+                            name="reponse-utilisateur"
+                            class="reponse-utilisateur"
+                            placeholder="Écris ta réponse ici..."
+                            rows="4"
+                            maxlength="500"
+                            autocomplete="off"
+                            spellcheck="true"
+                        ></textarea>
+
+
+                        <div class="reponse-informations">
+
+                            <span id="message-reponse">
+                                Ta réponse sera enregistrée
+                                automatiquement.
+                            </span>
+
+
+                            <span id="compteur-caracteres">
+                                0 / 500
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- NAVIGATION -->
+
+                <div class="question-navigation">
+
+                    <button
+                        type="button"
+                        id="bouton-question-precedente"
+                    >
+                        ← Précédente
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="bouton-question-suivante"
+                    >
+                        Suivante →
+                    </button>
+
+                </div>
+
+
+                <!-- TERMINER -->
+
+                <div
+                    id="zone-terminer-quiz"
+                    class="zone-terminer-quiz"
+                    style="display:none;"
+                >
+
+                    <button
+                        type="button"
+                        id="bouton-terminer-quiz"
+                        class="btn btn-primary"
+                    >
+                        🏆 Voir mon résultat
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             🏆 RÉSULTAT
+        ================================================== -->
+
+        <section
+            id="page-resultat"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="resultat">
+
+
+                <div class="resultat-emoji">
+                    🏆
+                </div>
+
+
+                <h1>
+                    Ton résultat
+                </h1>
+
+
+                <div class="score">
+
+                    <span id="score-pourcentage">
+                        0 %
+                    </span>
+
+
+                    <span id="score-fraction">
+                        0 / 0
+                    </span>
+
+                </div>
+
+
+                <h2 id="message-resultat">
+                    Résultat
+                </h2>
+
+
+
+                <div class="resultat-statistiques">
+
+                    <div class="statistique">
+
+                        <span>
+                            ✅
+                        </span>
+
+
+                        <strong id="bonnes-reponses">
+                            0
+                        </strong>
+
+
+                        <small>
+                            bonnes réponses
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="statistique">
+
+                        <span>
+                            ❌
+                        </span>
+
+
+                        <strong id="mauvaises-reponses">
+                            0
+                        </strong>
+
+
+                        <small>
+                            mauvaises réponses
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="detail-resultat">
+
+                    <h2>
+                        📋 Tes réponses
+                    </h2>
+
+
+                    <div id="liste-resultats">
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="afficherPage('accueil')"
+                >
+                    🏠 Retour à l'accueil
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             📝 MES QUESTIONNAIRES
+        ================================================== -->
+
+        <section
+            id="page-questionnaires"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="mes-questionnaires">
+
+
+                <div class="page-header">
+
+                    <h1>
+                        📝 Mes questionnaires
+                    </h1>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        onclick="nouveauQuestionnaire()"
+                    >
+                        ➕ Nouveau questionnaire
+                    </button>
+
+                </div>
+
+
+
+                <div
+                    id="liste-mes-questionnaires"
+                    class="liste-questionnaires"
+                >
+
+                    <div class="aucun-element">
+
+                        <span>
+                            📝
+                        </span>
+
+
+                        <h2>
+                            Aucun questionnaire
+                        </h2>
+
+
+                        <p>
+                            Tu n'as pas encore créé
+                            de questionnaire.
+                        </p>
+
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            onclick="nouveauQuestionnaire()"
+                        >
+                            ✏️ Créer mon premier questionnaire
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             📊 STATISTIQUES
+        ================================================== -->
+
+        <section
+            id="page-statistiques"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="statistiques">
+
+
+                <h1>
+                    📊 Statistiques
+                </h1>
+
+
+                <div class="resume-statistiques">
+
+
+                    <div>
+
+                        <strong id="total-participants">
+                            0
+                        </strong>
+
+
+                        <span>
+                            Participants
+                        </span>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <strong id="score-moyen">
+                            0 %
+                        </strong>
+
+
+                        <span>
+                            Score moyen
+                        </span>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <strong id="meilleur-score">
+                            0 %
+                        </strong>
+
+
+                        <span>
+                            Meilleur score
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="classement">
+
+                    <h2>
+                        🏆 Qui me connaît le mieux ?
+                    </h2>
+
+
+                    <div id="liste-classement">
+
+                        <div class="aucun-element">
+
+                            <span>
+                                🏆
+                            </span>
+
+
+                            <h2>
+                                Pas encore de participants
+                            </h2>
+
+
+                            <p>
+                                Partage ton questionnaire
+                                pour commencer.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             👤 PROFIL
+        ================================================== -->
+
+        <section
+            id="page-profil"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="profil">
+
+
+                <h1>
+                    👤 Mon profil
+                </h1>
+
+
+                <div class="profil-avatar">
+
+                    <div id="avatar">
+                        👤
+                    </div>
+
+                </div>
+
+
+                <label for="pseudo">
+                    Pseudo
+                </label>
+
+
+                <input
+                    type="text"
+                    id="pseudo"
+                    placeholder="Ton pseudo"
+                    maxlength="50"
+                >
+
+
+                <label for="description-profil">
+                    À propos de moi
+                </label>
+
+
+                <textarea
+                    id="description-profil"
+                    placeholder="Parle un peu de toi..."
+                    maxlength="500"
+                ></textarea>
+
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="bouton-sauvegarder-profil"
+                >
+                    💾 Sauvegarder
+                </button>
+
+
+                <div class="profil-statistiques">
+
+                    <div>
+
+                        <strong id="profil-questionnaires">
+                            0
+                        </strong>
+
+
+                        <span>
+                            Questionnaires créés
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong id="profil-participants">
+                            0
+                        </strong>
+
+
+                        <span>
+                            Participants
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ⚙️ PARAMÈTRES
+        ================================================== -->
+
+        <section
+            id="page-parametres"
+            class="page"
+            style="display:none;"
+        >
+
+            <div class="parametres">
+
+
+                <h1>
+                    ⚙️ Paramètres
+                </h1>
+
+
+                <div class="parametre">
+
+                    <h2>
+                        🌙 Apparence
+                    </h2>
+
+
+                    <button
+                        type="button"
+                        id="bouton-theme"
+                    >
+                        🌙 Mode sombre
+                    </button>
+
+                </div>
+
+
+                <div class="parametre">
+
+                    <h2>
+                        🔔 Notifications
+                    </h2>
+
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="notifications"
+                        >
+
+                        Recevoir les notifications
+
+                    </label>
+
+                </div>
+
+
+                <div class="parametre">
+
+                    <h2>
+                        🔒 Confidentialité
+                    </h2>
+
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="profil-public"
+                        >
+
+                        Autoriser mon profil à être visible
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <p>
+            © 2026
+        </p>
+
+    </footer>
+
+
+</div>
+
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
